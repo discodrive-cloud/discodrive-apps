@@ -16,7 +16,7 @@ with the same key:
 
 - **full** — the APK on GitHub Releases (`make app-android`). It has All Files Access, which
   the sync folder and auto-upload need to read the phone's folders by path.
-- **play** — the bundle for Google Play (`make app-android-play`, `bundlePlayRelease`). Play
+- **play** — the bundle for [Google Play](https://play.google.com/store/apps/details?id=org.discodrive.android) (`make app-android-play`, `bundlePlayRelease`). Play
   restricts All Files Access, so this build asks for photos and videos instead
   (`READ_MEDIA_IMAGES/VIDEO`, `ACCESS_MEDIA_LOCATION`). Auto-upload reads the same paths with
   them, but only media files are visible, so its rules are media only. Folder sync is not

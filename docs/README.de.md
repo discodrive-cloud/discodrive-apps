@@ -10,7 +10,7 @@
 
 Dies ist das Client-Repository für den [DiscoDrive-Server](https://github.com/discodrive-cloud/discodrive) — deine eigene private Cloud für Dateien, Fotos, Kalender, Kontakte, Aufgaben, Musik und Bücher.
 
-Plattformübergreifend: macOS, Windows, Linux und Android. Ein einziges `Makefile` baut die passende Variante für das jeweilige OS.
+Plattformübergreifend: macOS, Windows, Linux, Android und iOS. Ein einziges `Makefile` baut die passende Variante für das jeweilige OS.
 
 ---
 
@@ -51,7 +51,8 @@ Fertige Desktop-Clients für macOS, Windows und Linux, der Linux-Daemon sowie ei
 
 - **macOS** (`.dmg`) ist mit Developer ID signiert und von Apple notarisiert, öffnet sich also ohne Warnung. **Windows** (`.exe` + Installer) ist **nicht signiert**: beim ersten Start zeigt SmartScreen eine Warnung.
 - **iOS** — installierst du aus dem [App Store](https://apps.apple.com/us/app/discodrive-personal-cloud/id6821574934).
-- **Android** (`.apk`) aktualisiert sich mit [Obtainium](https://obtainium.imranr.dev) selbst: Öffne [diesen Link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.discodrive.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdiscodrive-cloud%2Fdiscodrive-apps%22%2C%22author%22%3A%22discodrive-cloud%22%2C%22name%22%3A%22DiscoDrive%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22-full-release%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) auf dem Handy, dann fügt Obtainium DiscoDrive hinzu, wählt die richtige `.apk` und bietet jedes neue Release an.
+- **Android** — installierst du von [Google Play](https://play.google.com/store/apps/details?id=org.discodrive.android). Der Google-Play-Build hat keine Ordner-Synchronisierung (Play schränkt den Zugriff auf alle Dateien ein); dafür gibt es die `.apk` unten.
+- **Android-`.apk`** mit Ordner-Synchronisierung aktualisiert sich mit [Obtainium](https://obtainium.imranr.dev) selbst: Öffne [diesen Link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.discodrive.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdiscodrive-cloud%2Fdiscodrive-apps%22%2C%22author%22%3A%22discodrive-cloud%22%2C%22name%22%3A%22DiscoDrive%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22-full-release%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) auf dem Handy, dann fügt Obtainium DiscoDrive hinzu, wählt die richtige `.apk` und bietet jedes neue Release an.
 
 ### 🍺 Homebrew
 

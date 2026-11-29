@@ -10,7 +10,7 @@
 
 Це репозиторій клієнтів до [сервера DiscoDrive](https://github.com/discodrive-cloud/discodrive) — Вашої особистої хмари для файлів, фото, календарів, контактів, завдань, музики та книг.
 
-Кросплатформність: macOS, Windows, Linux та Android. Один `Makefile` збирає потрібний варіант під потрібну ОС.
+Кросплатформність: macOS, Windows, Linux, Android та iOS. Один `Makefile` збирає потрібний варіант під потрібну ОС.
 
 ---
 
@@ -51,7 +51,8 @@
 
 - **macOS** (`.dmg`) підписаний Developer ID і нотаризований Apple — відкривається без попереджень. **Windows** (`.exe` + інсталятор) **не підписаний**: під час першого запуску SmartScreen покаже попередження.
 - **iOS** — встановлюється з [App Store](https://apps.apple.com/us/app/discodrive-personal-cloud/id6821574934).
-- **Android** (`.apk`) оновлюється сам через [Obtainium](https://obtainium.imranr.dev): відкрийте [це посилання](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.discodrive.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdiscodrive-cloud%2Fdiscodrive-apps%22%2C%22author%22%3A%22discodrive-cloud%22%2C%22name%22%3A%22DiscoDrive%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22-full-release%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) на телефоні — Obtainium додасть DiscoDrive, вибере потрібний `.apk` і пропонуватиме кожен новий реліз.
+- **Android** — встановлюється з [Google Play](https://play.google.com/store/apps/details?id=org.discodrive.android). У версії з Google Play немає синхронізації папки (Play обмежує доступ до всіх файлів) — для неї є `.apk` нижче.
+- **Android `.apk`** із синхронізацією папки оновлюється сам через [Obtainium](https://obtainium.imranr.dev): відкрийте [це посилання](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.discodrive.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdiscodrive-cloud%2Fdiscodrive-apps%22%2C%22author%22%3A%22discodrive-cloud%22%2C%22name%22%3A%22DiscoDrive%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22-full-release%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D) на телефоні — Obtainium додасть DiscoDrive, вибере потрібний `.apk` і пропонуватиме кожен новий реліз.
 
 ### 🍺 Homebrew
 
