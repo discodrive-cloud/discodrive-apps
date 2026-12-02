@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 0.1.9 — 2026-12-03
+
+### Fixed
+
+- Linux, macOS, iOS: folder sync no longer sets the synced folder aside as
+  `<folder>.old-…` and downloads everything again after a restart. The sync state was
+  keyed by the disk's device number, which the system can change at boot (on btrfs at
+  every boot). It is now keyed by the file system's identity; state saved by earlier
+  versions is picked up, so updating does not trigger a re-download either.
+
 ## 0.1.8 — 2026-11-20
 
 ### Added
