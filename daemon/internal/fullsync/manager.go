@@ -4,10 +4,8 @@ package fullsync
 
 import (
 	"context"
-	"crypto/sha256"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -227,9 +225,15 @@ func (m *Manager) start(ctx context.Context) (err error) {
 	if err != nil {
 		return err
 	}
-	key := fmt.Sprintf("%x", sha256.Sum256([]byte(m.account.ServerURL+"\n"+m.account.DeviceToken+"\n"+root+"\n"+id)))
-	state := filepath.Join(m.profile, "full-sync", key)
-	if err = os.MkdirAll(state, 0700); err != nil {
+	server, token := m.account.ServerURL, m.account.DeviceToken
+	state, err := locateState(filepath.Join(m.profile, "full-sync"), stateKey(server, token, root, id), func() []string {
+		var keys []string
+		for _, legacy := range legacyIdentities(root) {
+			keys = append(keys, stateKey(server, token, root, legacy))
+		}
+		return keys
+	})
+	if err != nil {
 		return err
 	}
 	m.state("preparing", "")

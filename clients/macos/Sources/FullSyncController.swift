@@ -1,5 +1,4 @@
 import AppKit
-import CryptoKit
 import DiscoKit
 import Foundation
 
@@ -133,18 +132,15 @@ final class FullSyncController: ObservableObject {
             guard let token = try KeychainToken.loadShared(service: KeychainToken.tokenService) else {
                 throw CocoaError(.fileReadNoPermission)
             }
-            let attributes = try FileManager.default.attributesOfItem(atPath: folder.path)
-            // A replacement directory or another account must never inherit deletion history.
-            guard let volume = attributes[.systemNumber], let inode = attributes[.systemFileNumber] else {
-                throw CocoaError(.fileReadUnknown)
-            }
-            let identity = "\(server.absoluteString)\n\(token)\n\(volume)\n\(inode)"
-            let key = SHA256.hash(data: Data(identity.utf8)).map { String(format: "%02x", $0) }.joined()
             let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                       appropriateFor: nil, create: true).appendingPathComponent("FullSync")
-            let state = support.appendingPathComponent(key)
+            // A replacement directory or another account must never inherit deletion history;
+            // state recorded under the old device-number key is adopted, not started over.
+            let serverString = server.absoluteString
+            let state = try await Task.detached {
+                try FullSyncStorage.stateDirectory(in: support, folder: folder, server: serverString, token: token)
+            }.value
             let database = state.appendingPathComponent("state.db")
-            try FileManager.default.createDirectory(at: state, withIntermediateDirectories: true)
             statusKey = "fullSync.preparing"
             let backups = support.appendingPathComponent("Backups")
             backup = backups

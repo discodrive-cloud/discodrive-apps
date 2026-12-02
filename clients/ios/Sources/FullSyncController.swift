@@ -114,13 +114,13 @@ final class FullSyncController: ObservableObject {
                 try FullSyncPairing.prepare(folder: folder, backups: docs.appendingPathComponent("Sync Backups", isDirectory: true), identity: pairing)
             }.value
             guard enabled, app.paired, app.serverURL == server, !Task.isCancelled else { return }
-            let attributes = try FileManager.default.attributesOfItem(atPath: folder.path)
-            guard let volume = attributes[.systemNumber], let inode = attributes[.systemFileNumber] else { throw CocoaError(.fileReadUnknown) }
-            let identity = "\(server.absoluteString)\n\(token)\n\(volume)\n\(inode)"
-            let key = SHA256.hash(data: Data(identity.utf8)).map { String(format: "%02x", $0) }.joined()
             let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            let state = support.appendingPathComponent("FullSync/\(key)", isDirectory: true)
-            try FileManager.default.createDirectory(at: state, withIntermediateDirectories: true)
+            // State recorded under the old device-number key is adopted, not started over.
+            let serverString = server.absoluteString
+            let state = try await Task.detached {
+                try FullSyncStorage.stateDirectory(in: support.appendingPathComponent("FullSync", isDirectory: true),
+                                                   folder: folder, server: serverString, token: token)
+            }.value
             _ = try await Task.detached {
                 try FullSyncStorage.prepare(folder: folder, state: state, backups: docs.appendingPathComponent("Sync Backups", isDirectory: true))
             }.value
